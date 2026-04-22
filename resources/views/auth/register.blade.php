@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 4 | Register Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="{{ asset('template/login/dist/css/adminlte.css') }}" />
+  </head>
+  <body class="register-page bg-body-secondary">
+    <div class="register-box">
+      <div class="register-logo">
+        <a href="/"><b>Admin</b>LTE</a>
+      </div>
+      <div class="card">
+        <div class="card-body register-card-body">
+          <p class="register-box-msg">Register a new membership</p>
+
+          {{-- Error Messages --}}
+          @if ($errors->any())
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+                @endforeach
+              </ul>
+            </div>
+          @endif
+
+          <form action="{{ route('register') }}" method="POST">
+            @csrf
+
+            <div class="input-group mb-3">
+              <input type="text" name="name" class="form-control" placeholder="Full Name" value="{{ old('name') }}" required autofocus />
+              <div class="input-group-text"><span class="bi bi-person"></span></div>
+            </div>
+
+            <div class="input-group mb-3">
+              <input type="email" name="email" class="form-control" placeholder="Email" value="{{ old('email') }}" required />
+              <div class="input-group-text"><span class="bi bi-envelope"></span></div>
+            </div>
+
+            <div class="input-group mb-3">
+              <input type="password" name="password" class="form-control" placeholder="Password" required />
+              <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+            </div>
+
+
+
+            <div class="row mb-3">
+              <div class="col-8">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="terms" id="terms" />
+                  <label class="form-check-label" for="terms">
+                    I agree to the <a href="#">terms</a>
+                  </label>
+                </div>
+              </div>
+              <div class="col-4">
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="social-auth-links text-center mb-3 d-grid gap-2">
+            <p>- OR -</p>
+            <a href="#" class="btn btn-primary">
+              <i class="bi bi-facebook me-2"></i> Sign in using Facebook
+            </a>
+            <a href="#" class="btn btn-danger">
+              <i class="bi bi-google me-2"></i> Sign in using Google+
+            </a>
+          </div>
+
+          <p class="mb-0">
+            <a href="{{ route('login') }}" class="text-center">I already have a membership</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    <script src="{{ asset('template/login/dist/js/adminlte.js') }}"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const sidebarWrapper = document.querySelector('.sidebar-wrapper');
+        if (sidebarWrapper && typeof OverlayScrollbarsGlobal?.OverlayScrollbars !== 'undefined') {
+          OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+            scrollbars: {
+              theme: 'os-theme-light',
+              autoHide: 'leave',
+              clickScroll: true,
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
